@@ -1,0 +1,18 @@
+{
+  "name": "Guía Maestra — Edinson Meza Servicios Técnicos",
+  "short_name": "Edinson Tech",
+  "description": "Diagnóstico en campo para neveras digitales, tarjetas y sistema sellado.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

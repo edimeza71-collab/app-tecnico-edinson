@@ -1,0 +1,68 @@
+{
+  "id": "samsung_rh25h561",
+  "marca": "Samsung",
+  "modelo": "RH25H5611SR / RH25H5613SL",
+  "placas": {
+    "main": "DA92-00624D",
+    "inverter": "DA92-00215C"
+  },
+  "compresor": "MKV190CL2B/SM1 (BLDC Inverter)",
+  "refrigerante": "R134a — 220g (7.76 oz)",
+  "sensor_tipo": "NTC 502AT (5.0 kΩ a 25 °C)",
+  "modos_servicio": {
+    "prueba_forzada": "Presionar Energy Saver + Fridge durante 8 segundos. Luego pulsar cualquier botón: 1 vez = Compresor forzado (Pull-down), 2 veces = Defrost Fridge, 3 veces = Defrost Freezer + Fridge, 4 veces = Cancelar.",
+    "autodiagnostico": "Presionar Lighting + Energy Saver durante 8 segundos hasta escuchar el tono."
+  },
+  "pruebas": [
+    {
+      "id": "sensores",
+      "titulo": "Sensores NTC (Conector CN30)",
+      "escala": "DCV (20V)",
+      "lectura_normal": "1.0V a 4.5V DC",
+      "puntos": [
+        { "nombre": "Freezer Sensor (1E)", "pines": "CN30 #3 y #7", "esperado": "3.73V (-18°C) / 1.67V (25°C)" },
+        { "nombre": "Fridge Sensor (2E)", "pines": "CN30 #5 y #7", "esperado": "2.70V (3°C) / 1.67V (25°C)" },
+        { "nombre": "Freezer Defrost (4E)", "pines": "CN30 #4 y #7", "esperado": "2.85V (0°C) / 3.10V (-5°C)" },
+        { "nombre": "Fridge Defrost (5E)", "pines": "CN30 #6 y #7", "esperado": "2.85V (0°C) / 1.67V (25°C)" },
+        { "nombre": "Ambient Sensor (6E)", "pines": "CN30 #1 y #2", "esperado": "1.48V (30°C) / 1.67V (25°C)" }
+      ],
+      "alerta": "Si marca 0V (corto) o 5V (abierto), el display arrojará código de error 1E–6E."
+    },
+    {
+      "id": "ventiladores",
+      "titulo": "Ventiladores BLDC (Conector CN75)",
+      "escala": "DCV (20V)",
+      "lectura_normal": "7V a 12V DC",
+      "puntos": [
+        { "nombre": "Freezer Fan (21E)", "pines": "CN75 #1 (Gris) y #4 (Amarillo)", "esperado": "7V a 12V DC" },
+        { "nombre": "Fridge Fan (22E)", "pines": "CN75 #1 (Gris) y #3 (Naranja)", "esperado": "7V a 12V DC" },
+        { "nombre": "Condenser Fan (23E)", "pines": "CN75 #1 (Gris) y #2 (Celeste)", "esperado": "7V a 12V DC" }
+      ],
+      "alerta": "Los ventiladores se detienen si una puerta está abierta. Si falta la señal FG (pines #6, #7, #8), la placa reintenta 4 veces y bloquea."
+    },
+    {
+      "id": "descongelamiento",
+      "titulo": "Resistencias de Descongelamiento (CN70 / CN102)",
+      "escala": "Ω (Ohmios)",
+      "lectura_normal": "Resistencia según voltaje (120V/230V)",
+      "puntos": [
+        { "nombre": "Freezer Heater (24E)", "pines": "CN102 #1 y CN70 #7 (Marrón–Negro)", "esperado": "218W (~66 Ω en 120V)" },
+        { "nombre": "Fridge Heater (25E)", "pines": "CN102 #1 y CN70 #3 (Blanco–Negro)", "esperado": "140W (~102 Ω en 120V)" }
+      ],
+      "alerta": "Desconectar el arnés CN70 antes de medir. Si da OL (infinito), revisar fusible térmico (110°C) o resistencia abierta."
+    },
+    {
+      "id": "fuente_inverter",
+      "titulo": "Fuente Tarjeta Inverter (DA92-00215C)",
+      "escala": "DCV",
+      "lectura_normal": "300V / 15V / 13.2V / 5V",
+      "puntos": [
+        { "nombre": "Bus DC (Puente BD1)", "pines": "BD1 (+) y (-)", "esperado": "~300V DC" },
+        { "nombre": "Alimentación Main", "pines": "C121", "esperado": "13.2V DC" },
+        { "nombre": "Regulador 7815 (REG1)", "pines": "C108", "esperado": "15V DC" },
+        { "nombre": "Lógica 5V (REG2 / REG3)", "pines": "C111 y C118", "esperado": "5.0V DC" }
+      ],
+      "alerta": "PELIGRO: Hay 300V DC en la etapa primaria de la placa Inverter. Verificar fusible 250V 6.3A antes de cambiar la placa."
+    }
+  ]
+}

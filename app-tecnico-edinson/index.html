@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Edinson Meza — Guía de Diagnóstico</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Encabezado fijo -->
+  <header class="app-header">
+    <div class="header-brand">
+      <h1>Edinson Meza</h1>
+      <span>Servicios Técnicos · Línea Blanca</span>
+    </div>
+    <span id="offline-badge" class="badge-status">Offline Ready</span>
+  </header>
+
+  <!-- Contenido principal (3 Bloques) -->
+  <main class="app-main">
+
+    <!-- BLOQUE 1: REVISIÓN UNIVERSAL -->
+    <section id="view-checklist" class="view active">
+      <div class="section-top">
+        <h2>1. Revisión Universal</h2>
+        <button id="btn-reset-checklist" class="btn-secondary" type="button">Nueva revisión</button>
+      </div>
+
+      <div class="card">
+        <label for="select-arquitectura" class="field-label">Tipo de arquitectura:</label>
+        <select id="select-arquitectura" class="select-input"></select>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div id="checklist-progress" class="progress-fill"></div></div>
+          <span id="checklist-counter" class="progress-text">0 / 0 completados</span>
+        </div>
+      </div>
+
+      <div id="checklist-container" class="stack-list"></div>
+    </section>
+
+    <!-- BLOQUE 2: MARCAS Y TARJETAS -->
+    <section id="view-marcas" class="view">
+      <div class="section-top">
+        <h2>2. Base de Datos por Marcas</h2>
+      </div>
+
+      <!-- Lista de modelos -->
+      <div id="marcas-list-view">
+        <input type="search" id="search-marcas" class="search-input" placeholder="Buscar marca o modelo (ej. Samsung, RH25)..." />
+        <div id="marcas-container" class="stack-list"></div>
+      </div>
+
+      <!-- Detalle de la tarjeta seleccionada -->
+      <div id="marca-detail-view" class="hidden">
+        <button id="btn-back-marcas" class="btn-secondary mb-12" type="button">← Volver a marcas</button>
+        <div id="marca-detail-content"></div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 3: GASES Y SISTEMA SELLADO -->
+    <section id="view-gases" class="view">
+      <div class="section-top">
+        <h2>3. Gases y Sistema Sellado</h2>
+      </div>
+
+      <div id="gases-selector" class="chip-row"></div>
+      <div id="gas-detail-card" class="card"></div>
+
+      <h3 class="sub-title">Matriz Rápida de Fallas</h3>
+      <div id="matriz-container" class="stack-list"></div>
+    </section>
+
+  </main>
+
+  <!-- Barra de navegación inferior -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="view-checklist" type="button">
+      <span class="nav-icon">✓</span>
+      <span>Revisión</span>
+    </button>
+    <button class="nav-btn" data-target="view-marcas" type="button">
+      <span class="nav-icon">⚡</span>
+      <span>Marcas</span>
+    </button>
+    <button class="nav-btn" data-target="view-gases" type="button">
+      <span class="nav-icon">❄</span>
+      <span>Gases</span>
+    </button>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

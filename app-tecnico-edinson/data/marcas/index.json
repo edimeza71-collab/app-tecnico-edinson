@@ -1,0 +1,10 @@
+[
+  {
+    "id": "samsung_rh25h561",
+    "marca": "Samsung",
+    "modelo": "RH25H561* (Side by Side Twin Cooling)",
+    "arquitectura": "Inverter (Main + Inverter)",
+    "refrigerante": "R134a (220g)",
+    "archivo": "data/marcas/samsung_rh25h561.json"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "arquitecturas": [
+    { "id": "onoff", "nombre": "Digital Convencional (On/Off)" },
+    { "id": "inv_2", "nombre": "Inverter (Main + Inverter separadas)" },
+    { "id": "inv_1", "nombre": "Inverter Todo-en-Uno (1 sola placa)" }
+  ],
+  "pasos": [
+    {
+      "id": "p1",
+      "titulo": "1. Alimentación AC y Toma",
+      "detalle": "Verificar voltaje real en tomacorriente (110-127V o 220V) y entrada de tarjeta. Revisar fusible principal y varistor.",
+      "alerta": "Un voltaje por debajo de 105V puede bloquear el arranque Inverter o disparar el protector térmico."
+    },
+    {
+      "id": "p2",
+      "titulo": "2. Fuente DC de Tarjeta (12V y 5V)",
+      "detalle": "Medir voltajes de regulación en condensadores de salida o pines de prueba. 12V alimenta relés/fans; 5V alimenta microcontrolador y sensores.",
+      "alerta": "Si falta 5V, el display no enciende ni hay comunicación."
+    },
+    {
+      "id": "p3",
+      "titulo": "3. Barrido de Sensores NTC",
+      "detalle": "Medir resistencia (Ω) o caída de voltaje (DCV) directo desde el conector de sensores en la Main PCB comparando con la temperatura real.",
+      "alerta": "Un sensor fuera de rango engaña al micro y detiene el descongelamiento o el compresor."
+    },
+    {
+      "id": "p4",
+      "titulo": "4. Circuito de Descongelamiento",
+      "detalle": "Desconectar el arnés de cargas AC y medir continuidad/ohmiaje de la resistencia + fusible térmico/bimetal desde el conector.",
+      "alerta": "Medir siempre con el equipo desenchufado para evitar daños al multímetro."
+    },
+    {
+      "id": "p5",
+      "titulo": "5. Ventiladores (BLDC / AC) y Damper",
+      "detalle": "Confirmar voltaje de alimentación (7-12V DC en BLDC) y señal de retorno (FG) con puertas cerradas.",
+      "alerta": "Muchos modelos detienen el ventilador al abrir la puerta; presiona o puentea el switch de puerta para probar."
+    },
+    {
+      "id": "p6",
+      "titulo": "6. Salida al Compresor",
+      "detalle": "En On/Off verificar activación de relé y consumo (A). En Inverter verificar señal PWM/comunicación y LED de fallas en placa Inverter.",
+      "alerta": "Respeta el retardo de protección (5 a 10 min) o usa el Modo de Prueba Forzada."
+    }
+  ]
+}

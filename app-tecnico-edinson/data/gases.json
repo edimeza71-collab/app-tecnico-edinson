@@ -1,0 +1,80 @@
+{
+  "refrigerantes": [
+    {
+      "id": "R134a",
+      "nombre": "R134a",
+      "uso": "Neveras digitales convencionales y comerciales ligeras",
+      "aceite": "POE (Polioléster)",
+      "estatica": "60 a 85 PSI (según temp. ambiente)",
+      "baja": "0 a 8 PSI (clima caluroso: 2 a 6 PSI)",
+      "carga": "Fase gaseosa o líquida dosificada. Ideal por peso en balanza.",
+      "alerta": "Altamente sensible a la humedad (aceite POE). Cambio de filtro y vacío profundo obligatorios."
+    },
+    {
+      "id": "R600a",
+      "nombre": "R600a (Isobutano)",
+      "uso": "Neveras modernas y sistemas Inverter domésticos",
+      "aceite": "Mineral o Alquilbenceno (según fabricante)",
+      "estatica": "35 a 55 PSI",
+      "baja": "-6 a -12 inHg (trabaja en vacío)",
+      "carga": "OBLIGATORIA por peso exacto en gramos (balanza digital).",
+      "alerta": "GAS INFLAMABLE. Purgar con nitrógeno antes de soldar y trabajar en área ventilada."
+    },
+    {
+      "id": "R290",
+      "nombre": "R290 (Propano)",
+      "uso": "Enfriadores, congeladores y equipos comerciales nuevos",
+      "aceite": "POE / Mineral (verificar etiqueta del compresor)",
+      "estatica": "110 a 140 PSI",
+      "baja": "18 a 30 PSI (según aplicación de media/baja temp.)",
+      "carga": "OBLIGATORIA por peso exacto en gramos.",
+      "alerta": "GAS INFLAMABLE. No soldar con residuos de gas; usar nitrógeno para barrido."
+    },
+    {
+      "id": "R404A",
+      "nombre": "R404A",
+      "uso": "Congeladores comerciales y fabricadores de hielo",
+      "aceite": "POE",
+      "estatica": "160 a 200 PSI",
+      "baja": "15 a 30 PSI (congelación) / 35 a 50 PSI (conservación)",
+      "carga": "SIEMPRE en fase líquida (cilindro invertido) por ser mezcla.",
+      "alerta": "Si se fuga más del 30%, no completar: recuperar, hacer vacío y cargar nuevo desde cero."
+    },
+    {
+      "id": "R12",
+      "nombre": "R12 / Reemplazos (MO49 / R437A)",
+      "uso": "Equipos antiguos en servicio",
+      "aceite": "Mineral / Alquilbenceno",
+      "estatica": "70 a 90 PSI",
+      "baja": "2 a 10 PSI",
+      "carga": "MO49/R437A cargar preferiblemente en fase líquida dosificada.",
+      "alerta": "No mezclar refrigerantes distintos dentro del mismo circuito."
+    }
+  ],
+  "matriz_fallas": [
+    {
+      "falla": "Fuga de refrigerante",
+      "presion": "Baja o en vacío progresivo",
+      "amperaje": "Por debajo de lo normal",
+      "sintoma": "Condensador tibio o frío; evaporador escarcha solo los primeros tubos."
+    },
+    {
+      "falla": "Capilar o filtro tapado",
+      "presion": "Cae rápido a vacío profundo",
+      "amperaje": "Bajo o errático",
+      "sintoma": "Filtro secador frío o sudado/escarchado en la salida; condensador caliente solo al inicio."
+    },
+    {
+      "falla": "Humedad en el sistema",
+      "presion": "Normal al inicio, luego cae a vacío",
+      "amperaje": "Baja cuando se tapa",
+      "sintoma": "Enfría bien un rato y deja de enfriar; al apagarla 15-20 min se destapa y repite el ciclo."
+    },
+    {
+      "falla": "Compresor descompresionado",
+      "presion": "Se queda alta en baja (no succiona)",
+      "amperaje": "Muy bajo (trabaja en vacío mecánico)",
+      "sintoma": "Tubo de descarga apenas tibio; compresor gira suave pero no enfría."
+    }
+  ]
+}
