@@ -1,4 +1,4 @@
-const CACHE_NAME = "edinson-tech-v1";
+const CACHE_NAME = "edinson-tech-v2";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
