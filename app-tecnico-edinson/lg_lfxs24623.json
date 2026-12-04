@@ -1,0 +1,49 @@
+{
+  "id": "lg_lfxs24623",
+  "marca": "LG",
+  "modelo": "LFXS24623S / LFXS24623W / LFXS24623B",
+  "placas": {
+    "main": "EBR792671**",
+    "display": "EBR786626xx",
+    "sub_pcb": "EBR60070711"
+  },
+  "compresor": "FLB075L*NA (Linear Inverter 115V/60Hz) | Bobina Po-Co: 7.2-9.2 Ω (23°C) | Capacitor: 450V 20uF ±5% | Voltaje operación (tras 10 min): 145-180V (CON201 > 80V)",
+  "refrigerante": "R134a | Aceite ISO8 (180 ml) | Capilar ID 0.75mm",
+  "sensor_tipo": "Freezer e Icing (NTC 2.54 kΩ a 25°C): 0°C=7.88kΩ, -10°C=13.05kΩ, -20°C=22.33kΩ | Refri y Deshielo (NTC 10.74 kΩ a 25°C): 0°C=30kΩ, 5°C=24.13kΩ, 10°C=19.53kΩ",
+  "modos_servicio": {
+    "test_1": "Botón TEST en Main PCB (1 vez): Compresor, Damper y todos los ventiladores ON (muestra 88 -88).",
+    "test_2": "Botón TEST en Main PCB (2 veces): Damper cerrado (muestra 22 22).",
+    "test_3": "Botón TEST en Main PCB (3 veces): Deshielo forzado (muestra 33 33). Voltaje resistencia CON3 pines 2-9: 112-116V AC.",
+    "icemaker_test": "Mantener botón FILL (Test) en el icemaker por 3 seg (Ciclo: Cosecha -> Llenado -> Hielo).",
+    "ver_errores": "Dentro de 3 horas de la falla: presionar Ice Plus + Freezer al mismo tiempo."
+  },
+  "componentes_clave": {
+    "resistencia_deshielo": "34-42 Ω (en tabla falla) / 45-51 Ω (Sheath Heater) | Fuse-M: 0-0.1 Ω",
+    "ventiladores_bldc": "Alimentación 8-12V DC en TEST 1 | Freezer: CON7 pines 10-12 | Icing: CON7 pines 3-5 | Condensador: CON7 pines 4-6",
+    "valvulas_agua": "Pilot Valve y Water Valve: 360-420 Ω (112-115V AC al pulsar palanca)",
+    "damper": "Bobinas Rojo-Amarillo y Azul-Blanco: 373-456 Ω"
+  },
+  "codigos_error": {
+    "E FS": "Sensor Freezer abierto/corto (CON7 pines 15-16)",
+    "E rS": "Sensor Refrigerador abierto/corto (CON7 pines 13-14)",
+    "F dS": "Sensor Deshielo abierto/corto (CON7 pines 17-18)",
+    "E IS": "Sensor Icing / Icemaker (CON5 pines 15-17)",
+    "E SS": "Sensor Pantry",
+    "E rt": "Sensor Temperatura Ambiente",
+    "E It": "Falla mecánica/eléctrica en Kit Icemaker",
+    "E gF": "Sensor de flujo de agua (Flow Meter) o baja presión",
+    "F dH": "Falla de deshielo (no sube a 8°C en 1 hora; revisar resistencia, Fuse-M y relé)",
+    "E IF / E FF / E rF / E CF": "Falla ventilador BLDC (Icing / Freezer / Refri / Condensador) sin señal > 65 seg",
+    "E CO": "Error de comunicación Main PCB <-> Display (CON101 pines 5-6: 12V)",
+    "E HS": "Sensor de Humedad"
+  },
+  "led_inverter_compresor": {
+    "1_parpadeo": "FCTO (falla lectura voltaje/corriente, pausa 30s)",
+    "2_parpadeos": "Stroke Trip (sobrecarrera pistón: fan detenido, fuga o tapón, pausa 1 min)",
+    "3_parpadeos": "No Connect (arnés desconectado o compresor abierto, pausa 40s)",
+    "5_parpadeos": "Lock Piston (pistón trabado, pausa 2m 30s)",
+    "6_parpadeos": "Current Trip (sobrecorriente: tapón en ciclo o PCB, pausa 6 min)",
+    "7_parpadeos": "IPM Fault (corto en IPM, reemplazar PCB, pausa 20s)",
+    "8_parpadeos": "Error de comunicación"
+  }
+}
