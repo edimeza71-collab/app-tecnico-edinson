@@ -119,24 +119,24 @@ async function initChecklist() {
 // 4. BLOQUE 2: BASE DE DATOS POR MARCAS
 // ==========================================
 let marcasIndex = [];
+let selectedMarca = "Todas";
+
+function formatLabel(key) {
+  return key
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (l) => l.toUpperCase());
+}
 
 async function initMarcas() {
   try {
     const res = await fetch("data/marcas/index.json");
     marcasIndex = await res.json();
-    renderMarcasList(marcasIndex);
+
+    renderMarcaFolders();
+    applyMarcasFilter();
 
     const searchInput = document.getElementById("search-marcas");
-    searchInput.addEventListener("input", (e) => {
-      const q = e.target.value.toLowerCase().trim();
-      const filtered = marcasIndex.filter(
-        (m) =>
-          m.marca.toLowerCase().includes(q) ||
-          m.modelo.toLowerCase().includes(q) ||
-          m.arquitectura.toLowerCase().includes(q)
-      );
-      renderMarcasList(filtered);
-    });
+    searchInput.addEventListener("input", applyMarcasFilter);
 
     document.getElementById("btn-back-marcas").addEventListener("click", () => {
       document.getElementById("marca-detail-view").classList.add("hidden");
@@ -145,6 +145,56 @@ async function initMarcas() {
   } catch (err) {
     console.error("Error cargando índice de marcas:", err);
   }
+}
+
+function renderMarcaFolders() {
+  const container = document.getElementById("marcas-container");
+  let folderBar = document.getElementById("marcas-folder-bar");
+
+  if (!folderBar) {
+    folderBar = document.createElement("div");
+    folderBar.id = "marcas-folder-bar";
+    folderBar.className = "chip-row";
+    folderBar.style.marginBottom = "12px";
+    container.parentNode.insertBefore(folderBar, container);
+  }
+
+  const marcasUnicas = ["Todas", ...new Set(marcasIndex.map((m) => m.marca))];
+
+  folderBar.innerHTML = marcasUnicas
+    .map((marca) => {
+      const count =
+        marca === "Todas"
+          ? marcasIndex.length
+          : marcasIndex.filter((m) => m.marca === marca).length;
+      const activeClass = selectedMarca === marca ? "active" : "";
+      return `<button type="button" class="chip ${activeClass}" data-marca="${marca}">📁 ${marca} (${count})</button>`;
+    })
+    .join("");
+
+  folderBar.querySelectorAll(".chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedMarca = btn.dataset.marca;
+      renderMarcaFolders();
+      applyMarcasFilter();
+    });
+  });
+}
+
+function applyMarcasFilter() {
+  const searchInput = document.getElementById("search-marcas");
+  const q = (searchInput ? searchInput.value : "").toLowerCase().trim();
+
+  const filtered = marcasIndex.filter((m) => {
+    const matchMarca = selectedMarca === "Todas" || m.marca === selectedMarca;
+    const matchText =
+      (m.marca || "").toLowerCase().includes(q) ||
+      (m.modelo || "").toLowerCase().includes(q) ||
+      (m.arquitectura || "").toLowerCase().includes(q);
+    return matchMarca && matchText;
+  });
+
+  renderMarcasList(filtered);
 }
 
 function renderMarcasList(lista) {
@@ -156,15 +206,16 @@ function renderMarcasList(lista) {
   }
 
   container.innerHTML = lista
-    .map(
-      (item) => `
+    .map((item) => {
+      const subInfo = [item.arquitectura, item.refrigerante].filter(Boolean).join(" · ");
+      return `
       <div class="marca-card" data-file="${item.archivo}">
         <span class="marca-tag">${item.marca}</span>
         <div class="check-title">${item.modelo}</div>
-        <div class="check-detail">${item.arquitectura} · ${item.refrigerante}</div>
+        ${subInfo ? `<div class="check-detail">${subInfo}</div>` : ""}
       </div>
-    `
-    )
+    `;
+    })
     .join("");
 
   container.querySelectorAll(".marca-card").forEach((card) => {
@@ -173,83 +224,159 @@ function renderMarcasList(lista) {
 }
 
 async function openMarcaDetail(filePath) {
+  const container = document.getElementById("marca-detail-content");
   try {
     const res = await fetch(filePath);
+    if (!res.ok) throw new Error(`No se encontró el archivo (${res.status})`);
     const data = await res.json();
 
     document.getElementById("marcas-list-view").classList.add("hidden");
     document.getElementById("marca-detail-view").classList.remove("hidden");
 
-    const container = document.getElementById("marca-detail-content");
-    container.innerHTML = `
-      <div class="card">
-        <span class="marca-tag">${data.marca}</span>
-        <h3 style="margin-bottom: 8px;">${data.modelo}</h3>
-        <div class="spec-grid">
-          <div class="spec-box"><small>Placa Main</small><strong>${data.placas.main}</strong></div>
-          <div class="spec-box"><small>Placa Inverter</small><strong>${data.placas.inverter}</strong></div>
-          <div class="spec-box"><small>Compresor</small><strong>${data.compresor}</strong></div>
-          <div class="spec-box"><small>Refrigerante</small><strong>${data.refrigerante}</strong></div>
-        </div>
-        <div class="info-box"><strong>Sensores:</strong> ${data.sensor_tipo}</div>
-      </div>
+    const placasHtml = data.placas
+      ? Object.entries(data.placas)
+          .map(
+            ([k, v]) =>
+              `<div class="spec-box"><small>Placa ${formatLabel(k)}</small><strong>${v}</strong></div>`
+          )
+          .join("")
+      : "";
 
-      <div class="card">
-        <div class="check-title">Modos de Servicio</div>
-        <div class="info-box"><strong>Prueba Forzada:</strong> ${data.modos_servicio.prueba_forzada}</div>
-        <div class="info-box"><strong>Autodiagnóstico:</strong> ${data.modos_servicio.autodiagnostico}</div>
-      </div>
-
-      <h3 class="sub-title">Puntos de Prueba en Tarjeta</h3>
-      <div id="prueba-chips" class="chip-row"></div>
-      <div id="prueba-detail-box" class="card"></div>
-    `;
-
-    const chipsBox = document.getElementById("prueba-chips");
-    const detailBox = document.getElementById("prueba-detail-box");
-
-    function renderPrueba(index) {
-      const prueba = data.pruebas[index];
-      chipsBox.querySelectorAll(".chip").forEach((c, i) => {
-        c.classList.toggle("active", i === index);
-      });
-
-      detailBox.innerHTML = `
-        <div class="check-title">${prueba.titulo}</div>
-        <div class="spec-grid">
-          <div class="spec-box"><small>Escala Multímetro</small><strong>${prueba.escala}</strong></div>
-          <div class="spec-box"><small>Rango Normal</small><strong>${prueba.lectura_normal}</strong></div>
-        </div>
-        <div style="margin: 10px 0;">
-          ${prueba.puntos
+    const modosHtml = data.modos_servicio
+      ? `
+        <div class="card">
+          <div class="check-title">Modos de Servicio</div>
+          ${Object.entries(data.modos_servicio)
             .map(
-              (pt) => `
-            <div class="point-row">
-              <div style="font-weight: 700; font-size: 0.9rem;">${pt.nombre}</div>
-              <div class="point-pin">Pines: ${pt.pines}</div>
-              <div class="point-val">Esperado: ${pt.esperado}</div>
-            </div>
-          `
+              ([k, v]) =>
+                `<div class="info-box"><strong>${formatLabel(k)}:</strong> ${v}</div>`
             )
             .join("")}
         </div>
-        <div class="alert-box">⚠ ${prueba.alerta}</div>
-      `;
-    }
+      `
+      : "";
 
-    chipsBox.innerHTML = data.pruebas
-      .map((p, i) => `<button type="button" class="chip ${i === 0 ? "active" : ""}" data-idx="${i}">${p.titulo.split("(")[0].trim()}</button>`)
-      .join("");
+    const pruebasHtml =
+      Array.isArray(data.pruebas) && data.pruebas.length > 0
+        ? `
+          <h3 class="sub-title">Puntos de Prueba en Tarjeta</h3>
+          <div id="prueba-chips" class="chip-row"></div>
+          <div id="prueba-detail-box" class="card"></div>
+        `
+        : "";
 
-    chipsBox.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => renderPrueba(Number(chip.dataset.idx)));
-    });
+    const componentesHtml = data.componentes_clave
+      ? `
+        <div class="card">
+          <div class="check-title">Componentes Clave</div>
+          ${Object.entries(data.componentes_clave)
+            .map(
+              ([k, v]) =>
+                `<div class="info-box"><strong>${formatLabel(k)}:</strong> ${v}</div>`
+            )
+            .join("")}
+        </div>
+      `
+      : "";
 
-    if (data.pruebas.length > 0) {
+    const erroresHtml = data.codigos_error
+      ? `
+        <div class="card">
+          <div class="check-title">Códigos de Error</div>
+          ${Object.entries(data.codigos_error)
+            .map(
+              ([k, v]) =>
+                `<div class="point-row"><div style="font-weight:700;">${k}</div><div class="point-val">${v}</div></div>`
+            )
+            .join("")}
+        </div>
+      `
+      : "";
+
+    const ledHtml = data.led_inverter_compresor
+      ? `
+        <div class="card">
+          <div class="check-title">Parpadeos LED Inverter (Compresor)</div>
+          ${Object.entries(data.led_inverter_compresor)
+            .map(
+              ([k, v]) =>
+                `<div class="point-row"><div style="font-weight:700;">${formatLabel(k)}</div><div class="point-val">${v}</div></div>`
+            )
+            .join("")}
+        </div>
+      `
+      : "";
+
+    container.innerHTML = `
+      <div class="card">
+        <span class="marca-tag">${data.marca || ""}</span>
+        <h3 style="margin-bottom: 8px;">${data.modelo || ""}</h3>
+        <div class="spec-grid">
+          ${placasHtml}
+          ${data.compresor ? `<div class="spec-box"><small>Compresor</small><strong>${data.compresor}</strong></div>` : ""}
+          ${data.refrigerante ? `<div class="spec-box"><small>Refrigerante</small><strong>${data.refrigerante}</strong></div>` : ""}
+        </div>
+        ${data.sensor_tipo ? `<div class="info-box"><strong>Sensores:</strong> ${data.sensor_tipo}</div>` : ""}
+      </div>
+
+      ${modosHtml}
+      ${pruebasHtml}
+      ${componentesHtml}
+      ${erroresHtml}
+      ${ledHtml}
+    `;
+
+    if (Array.isArray(data.pruebas) && data.pruebas.length > 0) {
+      const chipsBox = document.getElementById("prueba-chips");
+      const detailBox = document.getElementById("prueba-detail-box");
+
+      function renderPrueba(index) {
+        const prueba = data.pruebas[index];
+        chipsBox.querySelectorAll(".chip").forEach((c, i) => {
+          c.classList.toggle("active", i === index);
+        });
+
+        detailBox.innerHTML = `
+          <div class="check-title">${prueba.titulo}</div>
+          <div class="spec-grid">
+            <div class="spec-box"><small>Escala Multímetro</small><strong>${prueba.escala}</strong></div>
+            <div class="spec-box"><small>Rango Normal</small><strong>${prueba.lectura_normal}</strong></div>
+          </div>
+          <div style="margin: 10px 0;">
+            ${prueba.puntos
+              .map(
+                (pt) => `
+              <div class="point-row">
+                <div style="font-weight: 700; font-size: 0.9rem;">${pt.nombre}</div>
+                <div class="point-pin">Pines: ${pt.pines}</div>
+                <div class="point-val">Esperado: ${pt.esperado}</div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+          <div class="alert-box">⚠ ${prueba.alerta}</div>
+        `;
+      }
+
+      chipsBox.innerHTML = data.pruebas
+        .map(
+          (p, i) =>
+            `<button type="button" class="chip ${i === 0 ? "active" : ""}" data-idx="${i}">${p.titulo.split("(")[0].trim()}</button>`
+        )
+        .join("");
+
+      chipsBox.querySelectorAll(".chip").forEach((chip) => {
+        chip.addEventListener("click", () => renderPrueba(Number(chip.dataset.idx)));
+      });
+
       renderPrueba(0);
     }
   } catch (err) {
     console.error("Error cargando detalle de marca:", err);
+    document.getElementById("marcas-list-view").classList.add("hidden");
+    document.getElementById("marca-detail-view").classList.remove("hidden");
+    container.innerHTML = `<div class="card"><div class="alert-box">⚠ Error al abrir la ficha: ${err.message}</div></div>`;
   }
 }
 
@@ -285,7 +412,10 @@ async function initGases() {
     }
 
     selector.innerHTML = data.refrigerantes
-      .map((g, i) => `<button type="button" class="chip ${i === 0 ? "active" : ""}" data-idx="${i}">${g.id}</button>`)
+      .map(
+        (g, i) =>
+          `<button type="button" class="chip ${i === 0 ? "active" : ""}" data-idx="${i}">${g.id}</button>`
+      )
       .join("");
 
     selector.querySelectorAll(".chip").forEach((chip) => {
